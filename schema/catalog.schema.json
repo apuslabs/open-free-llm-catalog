@@ -1,0 +1,159 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/apuslabs/open-free-llm-catalog/schema/catalog.schema.json",
+  "title": "Open Free LLM Catalog Provider",
+  "type": "object",
+  "required": ["provider", "auth", "status", "sources", "models"],
+  "additionalProperties": false,
+  "properties": {
+    "provider": {
+      "type": "string",
+      "description": "Stable provider identifier."
+    },
+    "display_name": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["known", "estimated", "unknown", "community-reported"]
+    },
+    "auth": {
+      "type": "object",
+      "required": ["method"],
+      "additionalProperties": false,
+      "properties": {
+        "method": {
+          "type": "string",
+          "enum": ["api_key", "oauth", "none", "unknown"]
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "api": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "shape": {
+          "type": "string",
+          "enum": ["openai-compatible", "anthropic-compatible", "custom", "unknown"]
+        },
+        "base_url": {
+          "type": "string"
+        }
+      }
+    },
+    "free_tier": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["known", "estimated", "unknown", "community-reported"]
+        },
+        "notes": {
+          "type": "string"
+        },
+        "limits": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "value", "status"],
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "value": {
+                "type": ["string", "number", "null"]
+              },
+              "window": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string",
+                "enum": ["known", "estimated", "unknown", "community-reported"]
+              }
+            }
+          }
+        }
+      }
+    },
+    "models": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "status"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": ["known", "estimated", "unknown", "community-reported"]
+          },
+          "context_window": {
+            "type": ["integer", "null"],
+            "minimum": 1
+          },
+          "capabilities": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "streaming": {
+                "type": "string",
+                "enum": ["known", "estimated", "unknown", "community-reported", "unsupported"]
+              },
+              "tool_calls": {
+                "type": "string",
+                "enum": ["known", "estimated", "unknown", "community-reported", "unsupported"]
+              },
+              "json_mode": {
+                "type": "string",
+                "enum": ["known", "estimated", "unknown", "community-reported", "unsupported"]
+              }
+            }
+          },
+          "quirks": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "retryable_errors": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "region_notes": {
+      "type": "string"
+    },
+    "tos": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "url": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "updated_at": {
+      "type": "string"
+    }
+  }
+}

@@ -1,0 +1,37 @@
+provider: example-provider
+display_name: Example Provider
+status: community-reported
+auth:
+  method: api_key
+  notes: Use only accounts and keys you are authorized to use.
+api:
+  shape: openai-compatible
+  base_url: https://api.example.com/v1
+free_tier:
+  status: unknown
+  notes: Free-tier behavior changes often. Replace unknown fields with documented facts when available.
+  limits:
+    - name: requests_per_minute
+      value: null
+      window: 1m
+      status: unknown
+models:
+  - id: example-model
+    status: community-reported
+    context_window: null
+    capabilities:
+      streaming: unknown
+      tool_calls: unknown
+      json_mode: unknown
+    quirks:
+      - Verify schema handling before marking tool calls as supported.
+retryable_errors:
+  - "429"
+  - "502"
+region_notes: unknown
+tos:
+  url: https://example.com/terms
+  notes: Users are responsible for following provider terms.
+sources:
+  - https://example.com/docs
+updated_at: "2026-07-01"
